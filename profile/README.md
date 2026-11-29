@@ -7,20 +7,22 @@ least-privilege CI roles, without building them again.
 
 ### How a project uses Jaws
 
-1. **Onboard it** in [`jaws`](https://github.com/Jaws-Platform/jaws). The
-   project is registered, which creates its CI roles, its prefix in the shared
-   Terraform state bucket and its guardrails.
+1. **Onboard it** in its platform's hub, such as
+   [`JWall-Engineering/platform`](https://github.com/JWall-Engineering/platform),
+   with one reviewed change to the hub's configuration. The project is
+   registered under its GitHub owner, which creates its CI roles, its prefix in
+   the shared Terraform state bucket and its guardrails.
 2. **Declare what it needs** in one `jaws.yaml` at the root of its repository.
    The `jaws` CLI derives everything else: region, account, networking, names,
    state and roles.
-3. **Run it from CI** with the Jaws reusable workflows, pinned to a Jaws
-   release. The project's repository keeps no Terraform.
+3. **Run it from CI** by calling the hub's reusable workflows at `live`. The
+   project's repository names no Jaws version and keeps no Terraform.
 
 ### Repositories
 
 | Repository | What it is | Registry |
 |---|---|---|
-| [`jaws`](https://github.com/Jaws-Platform/jaws) | The platform: the `jaws` CLI, its reusable workflows, the project registry and the foundation stack | |
+| [`jaws`](https://github.com/Jaws-Platform/jaws) | The product: the `jaws` CLI, its stacks and workflows, and the public image that a platform's hub runs to onboard its projects | |
 | [`terraform-aws-jaws-foundation`](https://github.com/Jaws-Platform/terraform-aws-jaws-foundation) | An AWS account's foundation: naming and tagging, the state bucket, private buckets, service-linked roles and IAM Identity Center access | [`jaws-foundation`](https://registry.terraform.io/modules/Jaws-Platform/jaws-foundation/aws/latest) |
 | [`terraform-aws-jaws-network`](https://github.com/Jaws-Platform/terraform-aws-jaws-network) | A small, low-cost network: a VPC with public and optional private subnets, and a NAT instance | [`jaws-network`](https://registry.terraform.io/modules/Jaws-Platform/jaws-network/aws/latest) |
 | [`terraform-aws-jaws-ci`](https://github.com/Jaws-Platform/terraform-aws-jaws-ci) | GitHub Actions on AWS without long-lived keys: OIDC roles for each kind of job, and a catalog of least-privilege policies | [`jaws-ci`](https://registry.terraform.io/modules/Jaws-Platform/jaws-ci/aws/latest) |
