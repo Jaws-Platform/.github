@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/Jaws-Platform/.github/compare/v0.2.0...v0.2.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **profile:** use working commands and separate repositories in the quickstart ([#16](https://github.com/Jaws-Platform/.github/issues/16)) ([8faaf1e](https://github.com/Jaws-Platform/.github/commit/8faaf1e72c3958a82c505263963f72f1ebc751f9))
+
 ## [0.2.0](https://github.com/Jaws-Platform/.github/compare/v0.1.0...v0.2.0) (2026-11-22)
 
 
