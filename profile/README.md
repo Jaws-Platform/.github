@@ -30,31 +30,35 @@ hash -r
 jaws --help
 ```
 
-**2. Set up the platform and onboard your accounts.** Run the proposed `init` command in your platform repository.
+**2. Try a fictional owner and two projects.** Start in an empty directory with Git installed. These examples use [Contract v0.15.0](https://github.com/Jaws-Platform/contract/tree/v0.15.0/examples) and explicit paths so they work with existing Core releases supporting that version.
 
 ```sh
-jaws core init
+git clone --depth 1 --branch v0.15.0 https://github.com/Jaws-Platform/contract.git
+mkdir -p owner/.jaws docs/.jaws reports/.jaws
+cp contract/examples/platform/platform.hcl owner/.jaws/
+cp -R contract/examples/platform/registries owner/.jaws/
+cp contract/examples/projects/docs.hcl docs/.jaws/project.hcl
+cp contract/examples/projects/reports.hcl reports/.jaws/project.hcl
 ```
 
-Set the account IDs and repository URLs in `platform.hcl` using the example below. Onboard the existing accounts with a profile authorized for each account.
+In real repositories the operator supplies a separate, trusted owner checkout. The platform entry loads named registries beside it. Each project keeps one declaration in its own `.jaws/` directory. Keep an existing `jaws.hcl` basename when moving a project. Exclude configuration from published files.
+
+**3. Validate and preview locally.** The docs project selects `site` inside the build artifact. This preview compares two files with an empty local target. It needs no AWS credentials. [Core quickstart](https://github.com/Jaws-Platform/core#run-a-preview)
 
 ```sh
-jaws core onboard --platform platform.hcl --account tooling --aws-profile acme-tooling
-jaws core onboard --platform platform.hcl --account dev --aws-profile acme-dev
-jaws core onboard --platform platform.hcl --account prod --aws-profile acme-prod
-```
-
-**3. Validate your first project and preview a change.** From a checkout with the example files below, validate both enrollments. Put the built files in `build/site/`, with `index.html` and `assets/site.css` matching the example's site binding. Then preview what publishing to an empty local target would change. The bundled demo also runs without AWS credentials. [Core quickstart](https://github.com/Jaws-Platform/core#run-a-preview)
-
-```sh
-jaws core validate --platform platform.hcl --project docs.hcl reports.hcl
-mkdir -p preview-target
-jaws core preview --platform platform.hcl --project docs.hcl \
+jaws core validate --platform owner/.jaws/platform.hcl \
+  --project docs/.jaws/project.hcl reports/.jaws/project.hcl
+mkdir -p build/site/assets preview-target
+echo '<h1>Docs</h1>' > build/site/index.html
+echo 'body { color: navy }' > build/site/assets/site.css
+jaws core preview --platform owner/.jaws/platform.hcl --project docs/.jaws/project.hcl \
   --repository https://github.com/example-org/product-docs --deployment publish \
   --artifact build --target preview-target --plan preview.json
 ```
 
-## Example platform and projects
+## Historical example platform and projects
+
+The following 0.7.0 example preserves the original syntax and filenames for reference. Use the versioned fixtures above with current Core.
 
 Acme uses three existing AWS accounts for tooling, development, and production. The platform owner enrolls two repositories. The docs team can publish files it owns, and the reports team can request private storage in either workload account, with approval required in production. The account IDs and URLs are fictional. [JAWS HCL contract v0.7.0](https://github.com/Jaws-Platform/contract/tree/v0.7.0)
 
@@ -141,5 +145,5 @@ resource "results" {
 
 [JAWS V1](https://github.com/Jaws-Platform/jaws) · [Terraform modules](https://registry.terraform.io/namespaces/Jaws-Platform) · [JWall Engineering LLC](https://github.com/JWall-Engineering)
 
-[^setup]: Homebrew is the intended first-install path. The `init` and `onboard` commands illustrate planned setup. The under-15-minute goal covers setup through the first preview and is pending end-to-end qualification. For an available source-based demo and preview commands, see the [Core guide](https://github.com/Jaws-Platform/core#develop-from-source).
+[^setup]: Homebrew is the intended first-install path. The planned `init` and `onboard` commands are separate from this local example. The under-15-minute goal covers setup through the first preview and is pending end-to-end qualification. For an available source-based demo and preview commands, see the [Core guide](https://github.com/Jaws-Platform/core#develop-from-source).
 [^beacon]: Beacon's controller is available for development and testing. The end-to-end release workflow, paid AWS Marketplace offering, and future integrations are planned.
